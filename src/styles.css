@@ -1,0 +1,1580 @@
+/*
+ * RAWYOGAOLIVE — STILÖVERSIKT
+ *
+ * Sök efter avsnittsnumret eller namnet för att hitta rätt del.
+ * 01 Färger / bas     02 Navigation          03 Etiketter / äldre layout
+ * 04 Knappar          05 Äldre sektioner     06 Sidfot
+ * 07 Intro            08 Pass / schema      09 Privatklasser / formulär
+ * 10 Dialog           11 Animationer        12 Responsiva grundregler
+ * 13 Startsida        14 Äldre typografi    15 Philosophy
+ * 16 Rammetto One     17 Aktuella storlekar  18 Aktuella menyknappar
+ *
+ * OBS: Reglernas ursprungliga ordning är bevarad för oförändrad CSS-kaskad.
+ * Äldre regler finns kvar med avsikt. Senare regler kan skriva över tidigare.
+ * Philosophy-rubrikens slutliga font-size finns i avsnitt 17.
+ * Texten "No pressure…" ändras i avsnitt 19, längst ner.
+ * Responsiva undantag ligger kvar efter de regler som de hör till.
+ */
+
+/* ==========================================================================
+   01. Färger och grundinställningar
+   ========================================================================== */
+:root {
+  --green: #273d30;
+  --cream: #f3efe5;
+  --line: #273d3038;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--green);
+  font:
+    17px/1.5 Arial,
+    Helvetica,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 6px;
+}
+[hidden] {
+  display: none !important;
+}
+.definitions {
+  width: 0;
+  height: 0;
+  position: absolute;
+  overflow: hidden;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 100;
+  background: var(--cream);
+  padding: 15px;
+}
+.skip-link:focus {
+  top: 15px;
+}
+
+/* ==========================================================================
+   02. Sidhuvud och navigation — grundregler
+   ========================================================================== */
+header {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4.5%;
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand > svg {
+  width: 56px;
+  height: 46px;
+  fill: currentColor;
+}
+.brand > span {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1.3px;
+  line-height: 0.89;
+}
+.brand-olive {
+  display: block;
+  font-size: 33px;
+  letter-spacing: -1.8px;
+}
+nav {
+  display: flex;
+  gap: 38px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+nav a {
+  padding: 10px 0;
+  position: relative;
+}
+nav a[aria-current="page"]:after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--green);
+}
+nav .nav-cta {
+  padding: 12px 22px;
+  border: 1px solid var(--green);
+  border-radius: 30px;
+}
+.nav-cta:hover {
+  background: var(--green);
+  color: var(--cream);
+}
+
+/* ==========================================================================
+   03. Gemensamma etiketter och tidigare startsidelayout
+   ========================================================================== */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  display: block;
+}
+.hero {
+  padding: 34px 4.5% 58px;
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  gap: 35px;
+  align-items: stretch;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  padding-top: 15px;
+}
+.hero h1 {
+  font-size: clamp(70px, 8.35vw, 135px);
+  line-height: 0.87;
+  letter-spacing: -0.075em;
+  font-weight: 900;
+  margin: 45px 0 40px;
+}
+.bullshit {
+  font-size: 0.92em;
+  letter-spacing: -0.085em;
+  white-space: nowrap;
+}
+.period {
+  color: var(--green);
+}
+.hero-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+}
+.hero-foot p {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   04. Knappar
+   ========================================================================== */
+.pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--green);
+  border-radius: 40px;
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--green);
+  color: var(--cream);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+  white-space: nowrap;
+}
+.pill:hover {
+  background: #3c5543;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   05. Tidigare bild- och presentationssektioner
+   ========================================================================== */
+.hero-image {
+  position: relative;
+  min-height: 570px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #888679;
+}
+.hero-image > img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+  filter: none;
+  transition: transform 1.5s;
+}
+.hero-image:hover > img {
+  transform: scale(1.025);
+}
+.hero-image:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 65%, #14251b70);
+}
+.image-symbol {
+  position: absolute;
+  width: 60%;
+  height: 55%;
+  top: 23%;
+  left: 20%;
+  fill: var(--cream);
+  z-index: 1;
+  transform: rotate(-8deg);
+  animation: breathe 9s ease-in-out infinite;
+}
+.photo-caption {
+  position: absolute;
+  left: 25px;
+  bottom: 24px;
+  color: var(--cream);
+  z-index: 1;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+.image-tag {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  background: var(--cream);
+  padding: 9px 13px;
+  border-radius: 20px;
+  transform: rotate(5deg);
+}
+.philosophy {
+  background: var(--green);
+  color: var(--cream);
+  padding: 65px 6%;
+  display: grid;
+  grid-template-columns: 1fr 2fr 0.65fr;
+  gap: 30px;
+  align-items: start;
+}
+.philosophy h2 {
+  font-size: clamp(37px, 4.2vw, 66px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+.philosophy p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #f3efe5cc;
+}
+.philosophy > svg {
+  width: 100%;
+  height: 140px;
+  fill: var(--cream);
+  align-self: center;
+  transform: rotate(9deg);
+}
+.about {
+  padding: 85px 8%;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 40px;
+}
+.about-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.little-flower {
+  font-size: 80px;
+  color: var(--green);
+  line-height: 1;
+  margin-top: 35px;
+}
+.about h2 {
+  font-size: clamp(42px, 5vw, 73px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin-bottom: 25px;
+}
+.about-lead {
+  font-size: 25px;
+  line-height: 1.35;
+  margin-bottom: 20px;
+}
+.draft-copy {
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 400px;
+  color: #526152;
+  margin-bottom: 23px;
+}
+.underlined {
+  display: inline-block;
+  border-bottom: 1px solid;
+  padding-bottom: 4px;
+  font-size: 14px;
+}
+.underlined:hover {
+  color: var(--green);
+}
+
+/* ==========================================================================
+   06. Sidfot och textlänkar
+   ========================================================================== */
+footer {
+  margin: 0 4.5%;
+  padding: 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  gap: 20px;
+}
+footer > a {
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: -0.7px;
+}
+footer > span {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.text-button {
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+.text-button:hover {
+  text-decoration: underline;
+}
+.build-note {
+  font-size: 11px;
+  color: #5a645a;
+  text-align: center;
+  padding: 0 15px 20px;
+}
+
+/* ==========================================================================
+   07. Bildintro / preload
+   ========================================================================== */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--green);
+  color: var(--cream);
+  overflow: hidden;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.intro.leaving {
+  transform: translateY(-101%);
+}
+.intro-photo {
+  position: absolute;
+  inset: -5%;
+  background: #7a796c url("assets/coastal-yoga.jpg") center/cover;
+  filter: blur(1px);
+  animation: intro-drift 5s ease-out both;
+}
+.intro-shade {
+  position: absolute;
+  inset: 0;
+  background: #18281c38;
+}
+.intro-name {
+  position: absolute;
+  top: 8%;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  font-size: clamp(24px, 3vw, 44px);
+}
+.intro-symbol {
+  position: relative;
+  width: min(56vw, 580px);
+  height: 60vh;
+  fill: var(--cream);
+  transform: rotate(-8deg);
+  animation: intro-mark 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.intro-bottom {
+  position: absolute;
+  bottom: 7%;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+}
+.intro-bottom button {
+  color: var(--cream);
+  border: 0;
+  border-bottom: 1px solid #f3efe580;
+  background: none;
+  padding: 0 0 4px;
+  font-size: 12px;
+}
+.intro-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--cream);
+  animation: load-line 2.4s ease-in-out both;
+}
+body.intro-open {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   08. Pass och schema
+   ========================================================================== */
+.page-heading {
+  padding: 36px 8% 50px;
+}
+.back {
+  display: block;
+  width: fit-content;
+  font-size: 12px;
+  margin-bottom: 50px;
+  border-bottom: 1px solid var(--line);
+}
+.page-heading h1,
+.private-copy h1 {
+  font-size: clamp(70px, 8.5vw, 130px);
+  line-height: 0.90;
+  letter-spacing: -0.07em;
+  font-weight: 2000;
+  margin: 28px 0;
+}
+.page-heading > p {
+  font-size: 28px;
+}
+.classes {
+  padding: 0 8% 90px;
+}
+.draft-banner {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 17px 0;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+.draft-banner span {
+  font-weight: 400;
+  font-size: 14px;
+}
+.filters {
+  display: flex;
+  gap: 9px;
+  margin: 27px 0;
+}
+.filters button {
+  border: 1px solid var(--line);
+  padding: 9px 21px;
+  border-radius: 30px;
+  background: none;
+  color: var(--green);
+  font-size: 14px;
+}
+.filters .active {
+  background: var(--green);
+  color: var(--cream);
+}
+.class-row {
+  padding: 27px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 100px 1fr 150px 140px;
+  gap: 25px;
+  align-items: center;
+}
+.class-time {
+  font-size: 16px;
+  color: #5b675c;
+}
+.class-time strong {
+  font-size: 18px;
+  display: block;
+  color: var(--green);
+}
+.class-row h2 {
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.class-row p {
+  font-size: 16px;
+  margin-top: 10px;
+}
+.class-place {
+  font-size: 16px;
+}
+.class-row button {
+  font-size: 16px;
+  border: 1px solid var(--green);
+  border-radius: 25px;
+  background: none;
+  color: var(--green);
+  padding: 12px;
+}
+.class-row button:hover {
+  background: var(--green);
+  color: var(--cream);
+}
+.small-text {
+  font-size: 13px;
+  color: #526152;
+  line-height: 1.7;
+  margin-top: 25px;
+}
+
+/* ==========================================================================
+   09. Privatklasser och formulär
+   ========================================================================== */
+.private-page {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 9%;
+  padding: 36px 8% 80px;
+}
+.private-copy > p {
+  max-width: 350px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.private-symbol {
+  width: 180px;
+  height: 140px;
+  fill: var(--green);
+  margin-top: 30px;
+  transform: rotate(-8deg);
+}
+.form-panel {
+  margin-top: 45px;
+  background: #e8e4d7;
+  padding: 38px;
+  border-radius: 4px;
+}
+.form-panel h2 {
+  font-size: 43px;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  margin: 19px 0 25px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 18px 0;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  display: block;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid #273d3060;
+  background: transparent;
+  border-radius: 0;
+  color: var(--green);
+  font-size: 15px;
+  margin-top: 5px;
+}
+textarea {
+  resize: vertical;
+}
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='none' stroke='%23273d30' d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 25px;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+.form-note {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 22px 0;
+  color: #526152;
+}
+.form-panel .pill {
+  width: 100%;
+}
+#edit-request {
+  margin-top: 15px;
+}
+
+/* ==========================================================================
+   10. Dialogruta för pass
+   ========================================================================== */
+dialog {
+  border: 0;
+  background: var(--cream);
+  color: var(--green);
+  width: calc(100% - 35px);
+  max-width: 500px;
+  max-height: 85vh;
+  padding: 45px;
+  border-radius: 5px;
+}
+dialog::backdrop {
+  background: #12231890;
+  backdrop-filter: blur(5px);
+}
+.close {
+  position: absolute;
+  right: 14px;
+  top: 9px;
+  background: none;
+  border: 0;
+  color: var(--green);
+  font-size: 31px;
+}
+dialog h2 {
+  font-size: 44px;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin: 20px 0;
+}
+dialog p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.dialog-note {
+  font-size: 13px !important;
+  border-top: 1px solid var(--line);
+  margin: 23px 0;
+  padding-top: 20px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   11. Animationer
+   ========================================================================== */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: rotate(-8deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(-9px);
+  }
+}
+@keyframes intro-drift {
+  from {
+    transform: scale(1.08) translateX(-1%);
+  }
+  to {
+    transform: scale(1) translateX(1%);
+  }
+}
+@keyframes intro-mark {
+  from {
+    opacity: 0;
+    transform: translateY(25px) rotate(-13deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-8deg);
+  }
+}
+@keyframes load-line {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   12. Responsiva grundregler och minskad rörelse
+   ========================================================================== */
+@media (min-width: 1600px) {
+  header,
+  main,
+  footer {
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    gap: 25px;
+  }
+  .hero h1 {
+    font-size: 9vw;
+  }
+  .hero-foot {
+    align-items: start;
+    flex-direction: column;
+  }
+  .hero-image {
+    min-height: 510px;
+  }
+  .philosophy {
+    grid-template-columns: 1fr 2fr;
+  }
+  .philosophy > svg {
+    display: none;
+  }
+  .private-page {
+    gap: 5%;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  .private-copy h1 {
+    font-size: 9vw;
+  }
+  .form-panel {
+    padding: 27px;
+  }
+  .class-row {
+    grid-template-columns: 80px 1fr 100px;
+  }
+  .class-place {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  header {
+    height: 92px;
+    padding: 0 5%;
+    gap: 12px;
+  }
+  .brand > svg {
+    width: 35px;
+    height: 34px;
+  }
+  .brand {
+    gap: 5px;
+  }
+  .brand > span {
+    font-size: 15px;
+    letter-spacing: -0.7px;
+  }
+  .brand-olive {
+    font-size: 22px;
+    letter-spacing: -1px;
+  }
+  nav {
+    gap: 15px;
+    font-size: 11px;
+  }
+  nav .nav-cta {
+    padding: 10px 13px;
+  }
+  .hero {
+    padding: 26px 5% 35px;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .hero-copy {
+    padding: 0;
+  }
+  .hero h1 {
+    font-size: 22vw;
+    margin: 27px 0 28px;
+    line-height: 0.85;
+  }
+  .hero-foot {
+    flex-direction: row;
+    align-items: center;
+  }
+  .hero-foot p {
+    font-size: 14px;
+  }
+  .pill {
+    padding: 13px 20px;
+    font-size: 13px;
+  }
+  .hero-image {
+    min-height: 390px;
+  }
+  .image-symbol {
+    width: 57%;
+    left: 22%;
+    height: 58%;
+    top: 21%;
+  }
+  .photo-caption {
+    font-size: 10px;
+    left: 18px;
+    bottom: 18px;
+  }
+  .image-tag {
+    font-size: 9px;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+  .philosophy {
+    padding: 43px 6%;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .philosophy h2 {
+    font-size: 43px;
+    margin-bottom: 20px;
+  }
+  .philosophy p {
+    font-size: 14px;
+  }
+  .philosophy p br {
+    display: none;
+  }
+  .about {
+    padding: 50px 6%;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .about-label {
+    flex-direction: row;
+    align-items: center;
+  }
+  .little-flower {
+    font-size: 35px;
+    margin: 0;
+  }
+  .about h2 {
+    font-size: 48px;
+  }
+  .about-lead {
+    font-size: 22px;
+  }
+  .draft-copy {
+    font-size: 14px;
+  }
+  footer {
+    margin: 0 5%;
+    padding: 22px 0;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  footer > span {
+    font-size: 9px;
+    order: 3;
+    flex-basis: 100%;
+  }
+  footer > a {
+    font-size: 14px;
+  }
+  footer button {
+    font-size: 11px;
+  }
+  .build-note {
+    text-align: left;
+    padding-left: 5%;
+    font-size: 10px;
+  }
+  .intro-symbol {
+    width: 78vw;
+    height: 57vh;
+  }
+  .intro-name {
+    top: 11%;
+    font-size: 28px;
+  }
+  .intro-bottom {
+    bottom: 8%;
+  }
+  .page-heading {
+    padding: 28px 6% 35px;
+  }
+  .back {
+    margin-bottom: 35px;
+  }
+  .page-heading h1 {
+    font-size: 15vw;
+  }
+  .page-heading > p {
+    font-size: 15px;
+    max-width: 250px;
+  }
+  .classes {
+    padding: 0 6% 60px;
+  }
+  .draft-banner {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .draft-banner span {
+    font-size: 12px;
+  }
+  .class-row {
+    grid-template-columns: 65px 1fr;
+    gap: 15px;
+  }
+  .class-row button {
+    grid-column: 2;
+    justify-self: start;
+    padding: 11px 22px;
+  }
+  .class-row h2 {
+    font-size: 28px;
+  }
+  .class-row p {
+    font-size: 12px;
+  }
+  .private-page {
+    grid-template-columns: 1fr;
+    padding: 28px 6% 55px;
+    gap: 25px;
+  }
+  .private-copy h1 {
+    font-size: 17vw;
+    margin: 24px 0;
+  }
+  .private-copy > p {
+    font-size: 15px;
+  }
+  .private-symbol {
+    display: none;
+  }
+  .form-panel {
+    margin-top: 5px;
+    padding: 28px 23px;
+  }
+  .form-panel h2 {
+    font-size: 41px;
+  }
+  dialog {
+    padding: 34px 25px;
+  }
+  dialog h2 {
+    font-size: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   13. Startsida — layout och bakgrundssymbol
+   ========================================================================== */
+.minimal-start {
+  min-height: calc(100svh - 112px);
+  padding: 11vh 6% 10vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 42px;
+}
+.minimal-start h1 {
+  font-size: clamp(64px, 11vw, 175px);
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+  font-weight: 900;
+}
+.minimal-start p {
+  font-size: clamp(17px, 1.65vw, 24px);
+  line-height: 1.55;
+}
+@media (max-width: 600px) {
+  .minimal-start {
+    min-height: calc(100svh - 92px);
+    padding: 12vh 6%;
+    gap: 30px;
+  }
+  .minimal-start h1 {
+    font-size: 12vw;
+    letter-spacing: -0.065em;
+  }
+}
+
+.minimal-start {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.background-mark {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  fill: var(--cream);
+  width: min(78vw, 1100px);
+  height: 85%;
+  right: 1%;
+  top: 7%;
+  transform: rotate(-8deg);
+}
+.minimal-start h1,
+.minimal-start p {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 600px) {
+  .background-mark {
+    width: 115%;
+    height: 72%;
+    right: -17%;
+    top: 12%;
+    fill: var(--cream);
+  }
+}
+
+.minimal-start .raw-heading {
+  font-family: "Archivo Black", "Arial Black", Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(60px, 10.4vw, 165px);
+  letter-spacing: -0.075em;
+  line-height: 1.04;
+  -webkit-text-stroke: 0.008em currentColor;
+}
+.raw-line {
+  display: block;
+  white-space: nowrap;
+}
+.raw-line > span {
+  display: inline-block;
+  transform: rotate(-0.7deg);
+  transform-origin: 50% 80%;
+}
+.raw-line > span:nth-child(3n) {
+  transform: rotate(0.8deg) translateY(0.012em);
+}
+.raw-line > span:nth-child(4n) {
+  transform: rotate(-1.1deg) scaleY(1.025);
+}
+.raw-line > span:nth-child(5n) {
+  transform: rotate(0.5deg) translateY(-0.014em);
+}
+@media (max-width: 600px) {
+  .minimal-start .raw-heading {
+    font-size: 11.4vw;
+    letter-spacing: -0.075em;
+  }
+}
+
+/* Keep the intro's cream symbol visible against a soft stone front page. */
+.minimal-start {
+  background: #e8e3d8;
+}
+.background-mark {
+  z-index: 0;
+}
+
+.background-mark {
+  color: var(--cream);
+  fill: currentColor;
+}
+.background-mark .still {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .background-mark .moving {
+    display: none;
+  }
+  .background-mark .still {
+    display: block !important;
+  }
+}
+
+/* ==========================================================================
+   14. Typsnitt och tidigare typografijusteringar
+   ========================================================================== */
+@font-face {
+  font-family: Caprasimo;
+  src: url("assets/caprasimo.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.minimal-start .raw-heading {
+  font-family: Caprasimo, Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(62px, 10.6vw, 168px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  -webkit-text-stroke: 0;
+  filter: url(#ink-edge);
+}
+@media (max-width: 600px) {
+  .minimal-start .raw-heading {
+    font-size: 12vw;
+    letter-spacing: -0.055em;
+  }
+}
+
+/* ==========================================================================
+   15. Philosophy — sektion och brödtext
+   ========================================================================== */
+.home-philosophy {
+  padding: 65px 6% 75px;
+  background: var(--green);
+  color: var(--cream);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+}
+.home-philosophy .eyebrow {
+  padding-top: 8px;
+}
+.home-philosophy h2 {
+  font-size: clamp(35px, 4vw, 60px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 0 0 23px;
+}
+.home-philosophy p {
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.7;
+  max-width: 620px;
+}
+@media (max-width: 600px) {
+  .home-philosophy {
+    padding: 42px 6% 48px;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .home-philosophy p br {
+    display: none;
+  }
+}
+
+.home-philosophy {
+  display: block;
+}
+.home-philosophy h2 {
+  font-family: Caprasimo, Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(48px, 6.5vw, 90px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  filter: url(#ink-edge);
+  margin: 0 0 32px;
+}
+.home-philosophy .philosophy-lead {
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  margin-bottom: 22px;
+}
+
+.home-philosophy {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+.philosophy-section-heading {
+  width: 100%;
+  margin-bottom: 30px;
+}
+.home-philosophy .philosophy-section-heading h2 {
+  margin: 0;
+}
+.philosophy-section-body {
+  width: 100%;
+}
+
+/* Organic, heavy letterforms with a static printed edge. */
+.minimal-start .raw-heading,
+.home-philosophy h2 {
+  font-family: Caprasimo, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  -webkit-text-stroke: 0.009em currentColor;
+  filter: url(#ink-edge);
+  font-kerning: normal;
+  font-optical-sizing: auto;
+}
+.minimal-start .raw-heading {
+  line-height: 1.02;
+}
+.home-philosophy h2 {
+  letter-spacing: -0.055em;
+}
+
+@font-face {
+  font-family: DynaPuff;
+  src: url("assets/dynapuff-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+.minimal-start .raw-heading,
+.home-philosophy h2 {
+  font-family: DynaPuff, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  -webkit-text-stroke: 0;
+  filter: none;
+  font-synthesis: none;
+}
+.minimal-start .raw-heading {
+  font-size: clamp(62px, 10.3vw, 164px);
+  line-height: 1.13;
+}
+.home-philosophy h2 {
+  line-height: 1.15;
+}
+@media (max-width: 600px) {
+  .minimal-start .raw-heading {
+    font-size: 11.4vw;
+    letter-spacing: -0.05em;
+  }
+}
+
+@font-face {
+  font-family: "Darumadrop One";
+  src: url("assets/darumadrop-one.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.minimal-start .raw-heading,
+.home-philosophy h2 {
+  font-family: "Darumadrop One", Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  filter: none;
+  -webkit-text-stroke: 0;
+}
+.minimal-start .raw-heading {
+  font-size: clamp(64px, 11.3vw, 180px);
+  line-height: 1.04;
+}
+.home-philosophy h2 {
+  line-height: 1.04;
+}
+@media (max-width: 600px) {
+  .minimal-start .raw-heading {
+    font-size: 12vw;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Center the static symbol within the front-page hero. */
+.minimal-start .background-mark {
+  left: 50%;
+  top: 50%;
+  right: auto;
+  width: min(78vw, 1100px);
+  height: 88%;
+  transform: translate(-50%, -50%);
+  fill: var(--cream);
+}
+@media (max-width: 600px) {
+  .minimal-start .background-mark {
+    left: 50%;
+    top: 50%;
+    right: auto;
+    width: 110%;
+    height: 78%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Fuller, softly hand-formed display lettering. */
+.minimal-start .raw-heading,
+.home-philosophy h2 {
+  -webkit-text-stroke: 0.025em currentColor;
+  paint-order: stroke fill;
+  letter-spacing: 0.005em;
+}
+.minimal-start .raw-heading {
+  font-size: clamp(62px, 10.8vw, 172px);
+  line-height: 1.09;
+}
+@media (max-width: 600px) {
+  .minimal-start .raw-heading {
+    font-size: 11.5vw;
+    letter-spacing: 0;
+  }
+}
+
+/* Tighter spacing and a gentler outline to soften the hand-cut edges. */
+.minimal-start .raw-heading,
+.home-philosophy h2 {
+  letter-spacing: -0.03em;
+  -webkit-text-stroke: 0.03em currentColor;
+  stroke-linejoin: round;
+}
+@media (max-width: 600px) {
+  .minimal-start .raw-heading {
+    letter-spacing: -0.035em;
+  }
+}
+
+/* ==========================================================================
+   16. Aktuellt rubriktypsnitt: Rammetto One
+   ========================================================================== */
+@font-face {
+  font-family: "Rammetto One";
+  src: url("assets/rammetto-one.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.minimal-start .raw-heading,
+.home-philosophy h2 {
+  font-family: "Rammetto One", Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  -webkit-text-stroke: 0;
+  filter: none;
+  transform: scaleY(0.88);
+  transform-origin: left center;
+}
+.minimal-start .raw-heading {
+  font-size: clamp(54px, 9vw, 145px);
+  line-height: 1.04;
+}
+.home-philosophy h2 {
+  line-height: 1.04;
+}
+@media (max-width: 600px) {
+  .minimal-start .raw-heading {
+    font-size: 9.8vw;
+    letter-spacing: -0.075em;
+  }
+}
+
+/* Match all wordmarks to the approved display typeface. */
+.brand > span,
+.intro-name,
+footer > a {
+  font-family: "Rammetto One", Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.075em;
+}
+.brand > span {
+  font-size: 18px;
+  line-height: 1.04;
+}
+.brand-olive {
+  font-size: 27px;
+  letter-spacing: -0.075em;
+}
+.intro-name {
+  font-size: clamp(22px, 3vw, 40px);
+}
+@media (max-width: 600px) {
+  .brand > span {
+    font-size: 12px;
+    line-height: 1.08;
+  }
+  .brand-olive {
+    font-size: 18px;
+  }
+  .intro-name {
+    font-size: 24px;
+  }
+  footer > a {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   17. AKTUELLA STORLEKAR — rubriker och startsidans text
+   ========================================================================== */
+/* A small reduction in heading size. */
+.minimal-start .raw-heading {
+  font-size: clamp(51px, 8.55vw, 138px);
+}
+.home-philosophy h2 {
+  font-size: clamp(46px, 6.18vw, 86px);
+}
+.page-heading h1,
+.private-copy h1 {
+  font-size: clamp(62px, 8.08vw, 119px);
+}
+@media (max-width: 900px) {
+  .private-copy h1 {
+    font-size: 8.55vw;
+  }
+}
+@media (max-width: 600px) {
+  .minimal-start .raw-heading {
+    font-size: 9.31vw;
+  }
+  .page-heading h1 {
+    font-size: 14.25vw;
+  }
+  .private-copy h1 {
+    font-size: 16.15vw;
+  }
+}
+.minimal-start > p {
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.minimal-start .raw-heading {
+  font-size: clamp(49px, 8.12vw, 131px);
+}
+@media (max-width: 600px) {
+  .minimal-start .raw-heading {
+    font-size: 8.85vw;
+  }
+}
+.minimal-start .background-mark {
+  width: min(84vw, 1180px);
+  height: 94%;
+  color: #f6f2e9;
+  fill: #f6f2e9;
+}
+@media (max-width: 600px) {
+  .minimal-start .background-mark {
+    width: 118%;
+    height: 84%;
+  }
+}
+.minimal-start .background-mark {
+  top: 47%;
+}
+
+/* ==========================================================================
+   18. AKTUELLA MENYKNAPPAR — inklusive mobil
+   ========================================================================== */
+/* Clearer navigation actions. */
+header nav {
+  gap: 12px;
+}
+header nav > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 23px;
+  border: 1.5px solid var(--green);
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+  background: transparent;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+header nav > a:hover {
+  background: #273d3010;
+}
+header nav > .nav-cta {
+  background: var(--green);
+  color: var(--cream);
+  padding: 12px 23px;
+}
+header nav > .nav-cta:hover {
+  background: #3c5543;
+}
+header nav a[aria-current="page"] {
+  box-shadow:
+    0 0 0 2px var(--cream),
+    0 0 0 3px var(--green);
+}
+header nav a[aria-current="page"]:after {
+  display: none;
+}
+@media (max-width: 600px) {
+  header nav {
+    gap: 8px;
+  }
+  header nav > a,
+  header nav > .nav-cta {
+    font-size: 12px;
+    padding: 10px 12px;
+    min-height: 44px;
+  }
+  header {
+    gap: 9px;
+  }
+}
+@media (max-width: 380px) {
+  header {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+  header nav > a,
+  header nav > .nav-cta {
+    font-size: 11px;
+    padding: 10px;
+  }
+}
+
+/* ==========================================================================
+   19. PHILOSOPHY — "No pressure. No judgement. Just space to reconnect."
+   ========================================================================== */
+
+.home-philosophy .philosophy-section-body > p:last-child {
+  font-size: clamp(18px, 2vw, 28px);
+}
+
+.private-copy h1 {
+  font-size: clamp(48px, 7vw, 105px);
+}
+
+@media (max-width: 600px) {
+  .private-copy h1 {
+    font-size: 15vw;
+  }
+}
