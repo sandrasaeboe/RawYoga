@@ -149,10 +149,7 @@ nav .nav-cta {
   border: 1px solid var(--green);
   border-radius: 30px;
 }
-.nav-cta:hover {
-  background: var(--green);
-  color: var(--cream);
-}
+
 
 /* ==========================================================================
    03. Gemensamma etiketter och tidigare startsidelayout
@@ -486,7 +483,7 @@ body.intro-open {
 }
 .page-heading h1,
 .private-copy h1 {
-  font-size: clamp(70px, 8.5vw, 130px);
+  font-size: clamp(40px, 7vw, 105px);
   line-height: 0.90;
   letter-spacing: -0.07em;
   font-weight: 2000;
@@ -960,14 +957,31 @@ body:has(dialog[open]) {
     font-size: 12px;
   }
   .class-row {
-    grid-template-columns: 65px 1fr;
-    gap: 15px;
-  }
-  .class-row button {
-    grid-column: 2;
-    justify-self: start;
-    padding: 11px 22px;
-  }
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 28px 0;
+}
+
+.class-time {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.class-time strong {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.class-row button {
+  grid-column: 1;
+  justify-self: start;
+  min-height: 44px;
+  padding: 11px 22px;
+}
+
+.filters {
+  flex-wrap: wrap;
+}
   .class-row h2 {
     font-size: 28px;
   }
@@ -994,7 +1008,7 @@ body:has(dialog[open]) {
     padding: 28px 23px;
   }
   .form-panel h2 {
-    font-size: 41px;
+    font-size: 30px;
   }
   dialog {
     padding: 34px 25px;
@@ -1196,7 +1210,7 @@ body:has(dialog[open]) {
     gap: 25px;
   }
   .home-philosophy p br {
-    display: none;
+    display: initial;
   }
 }
 
@@ -1524,9 +1538,7 @@ header nav > .nav-cta {
   color: var(--cream);
   padding: 12px 23px;
 }
-header nav > .nav-cta:hover {
-  background: #3c5543;
-}
+
 header nav a[aria-current="page"] {
   box-shadow:
     0 0 0 2px var(--cream),
@@ -1576,5 +1588,87 @@ header nav a[aria-current="page"]:after {
 @media (max-width: 600px) {
   .private-copy h1 {
     font-size: 15vw;
+  }
+}
+/* ==========================================================================
+   20. Telefon Bar 
+   ========================================================================== */
+@media (max-width: 600px) {
+  header {
+    height: 88px;
+    padding: 0 5%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  header .brand {
+    align-self: auto;
+    flex-shrink: 0;
+  }
+
+  header nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: auto;
+  }
+
+  header nav > a,
+  header nav > .nav-cta {
+    position: relative;
+    width: auto;
+    min-height: 44px;
+    padding: 10px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--green);
+    box-shadow: none;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  header nav > a:hover {
+  background: transparent;
+  }
+
+  header nav a[aria-current="page"] {
+    box-shadow: none;
+  }
+
+  header nav a[aria-current="page"]::after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: currentColor;
+  }
+}
+/* HOVER BAR*/
+@media (max-width: 600px) {
+  header nav > a::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: currentColor;
+    display: block;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+
+  header nav > a:hover::after,
+  header nav > a:focus-visible::after,
+  header nav > a[aria-current="page"]::after {
+    transform: scaleX(1);
   }
 }
