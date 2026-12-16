@@ -283,16 +283,22 @@ header nav a[aria-current="page"] {
   fill: currentColor;
 }
 
-/* Coastal photo beneath the static mark and headline. */
+/* Wide coastal photo beneath the static mark and headline. */
 .minimal-start::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("./assets/coastal-yoga.jpg") center 60% / cover no-repeat;
+  background: url("./assets/hero-yoga-wide.png") center / cover no-repeat;
   opacity: 0.18;
   filter: saturate(0.55) sepia(0.16);
+}
+@media (max-width: 600px) {
+  .minimal-start::before {
+    background-image: url("./assets/intro-yoga.jpg");
+    background-position: center;
+  }
 }
 
 /* 04 — Philosophy */
@@ -581,20 +587,20 @@ body:has(dialog[open]) {
 .intro-photo {
   position: absolute;
   inset: 0;
-  background-image: url("./assets/intro-yoga.jpg");
+  background-image: url("./assets/coastal-yoga.jpg");
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: center 78%;
+  background-position: center;
   filter: saturate(0.65) sepia(0.13) brightness(0.9);
 }
 @media (max-width: 1000px) {
   .intro-photo {
-    background-position: center 68%;
+    background-position: center;
   }
 }
 @media (max-width: 600px) {
   .intro-photo {
-    background-position: 55% center;
+    background-position: center;
   }
 }
 .intro-shade {
