@@ -31,13 +31,19 @@ export default function PrivateClasses() {
           FOR<br />
           YOURSELF.
           </h1>
-          <p>A little time for yourself, or with someone you like...more text</p>
+          <p>A class shaped for you, your body, your experience and what you need that day.<br/>
+            Come on your own, bring a friend or make it a small group. 
+            We’ll find the pace together. <br/>
+            <br/> 
+            No experience needed. <br/>
+            No expectations to meet.</p>
+
           <br />
           <LogoSymbol className="private-symbol" />
         </div>
         <div className="form-panel">
           <span className="eyebrow">PRIVATE CLASS</span>
-          <h2>Example<br />Book a private class.</h2>
+          <h2><br />Book a private class.</h2>
           <form id="request-form" hidden={prepared} onSubmit={event => {
             event.preventDefault()
             setStatus('Contact details will be added before bookings open. Nothing has been sent.')

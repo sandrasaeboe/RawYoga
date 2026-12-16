@@ -40,10 +40,10 @@ export default function Intro() {
 
   if (!visible) return null
   return (
-    <div ref={introRef} className={`intro${leaving ? ' leaving' : ''}`} aria-label="Welcome to RAWYOGAOLIVE">
+    <div ref={introRef} className={`intro${leaving ? ' leaving' : ''}`} aria-label="Welcome to RAWYOGAOLIVIA">
       <div className="intro-photo" />
       <div className="intro-shade" />
-      <span className="intro-name">RAWYOGAOLIVE</span>
+      <span className="intro-name">RAWYOGAOLIVIA</span>
       <LogoSymbol className="intro-symbol" />
       <div className="intro-bottom">
         <span>TAKE A BREATH.</span>

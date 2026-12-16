@@ -1,4 +1,4 @@
-/* RAWYOGAOLIVE
+/* RAWYOGAOLIVIA
    01 Base · 02 Navigation · 03 Home · 04 Philosophy
    05 Classes · 06 Private classes · 07 Dialog · 08 Intro
    09 Footer · 10 Tablet · 11 Mobile · 12 Reduced motion
@@ -283,6 +283,18 @@ header nav a[aria-current="page"] {
   fill: currentColor;
 }
 
+/* Coastal photo beneath the static mark and headline. */
+.minimal-start::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("./assets/coastal-yoga.jpg") center 60% / cover no-repeat;
+  opacity: 0.18;
+  filter: saturate(0.55) sepia(0.16);
+}
+
 /* 04 — Philosophy */
 .home-philosophy {
   padding: 65px 6% 75px;
@@ -309,8 +321,19 @@ header nav a[aria-current="page"] {
   letter-spacing: -0.035em;
   margin-bottom: 22px;
 }
-.home-philosophy .philosophy-section-body > p:last-child {
-  font-size: clamp(18px, 2vw, 28px);
+.philosophy-manifesto {
+  max-width: 620px;
+  display: grid;
+  gap: 20px;
+}
+
+.home-philosophy .philosophy-manifesto p {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.7;
+}
+
+.philosophy-manifesto p:nth-last-child(2) {
+  margin-top: 12px;
 }
 
 /* 05 — Classes */
@@ -554,12 +577,25 @@ body:has(dialog[open]) {
 .intro.leaving {
   transform: translateY(-101%);
 }
+/* Full-screen photo with a separate crop for each screen size. */
 .intro-photo {
   position: absolute;
-  inset: -5%;
-  background: #7a796c url("./assets/coastal-yoga.jpg") center/cover;
-  filter: blur(1px);
-  animation: intro-drift 5s ease-out both;
+  inset: 0;
+  background-image: url("./assets/intro-yoga.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 78%;
+  filter: saturate(0.65) sepia(0.13) brightness(0.9);
+}
+@media (max-width: 1000px) {
+  .intro-photo {
+    background-position: center 68%;
+  }
+}
+@media (max-width: 600px) {
+  .intro-photo {
+    background-position: 55% center;
+  }
 }
 .intro-shade {
   position: absolute;

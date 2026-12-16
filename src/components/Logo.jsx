@@ -10,9 +10,9 @@ export function LogoSymbol({ className, background = false }) {
 
 export function Brand() {
   return (
-    <a href="#start" className="brand" aria-label="RAWYOGAOLIVE, home">
+    <a href="#start" className="brand" aria-label="RAWYOGAOLIVIA, home">
       <LogoSymbol />
-      <span>RAWYOGA<span className="brand-olive">OLIVE</span></span>
+      <span>RAWYOGA<span className="brand-olive">OLIVIA</span></span>
     </a>
   )
 }

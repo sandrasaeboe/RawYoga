@@ -6,9 +6,9 @@ import Classes from './components/Classes.jsx'
 import PrivateClasses from './components/PrivateClasses.jsx'
 
 const titles = {
-  start: 'RAWYOGAOLIVE — Yoga without bullshit.',
-  pass: 'Classes & schedule — RAWYOGAOLIVE',
-  privat: 'Private yoga — RAWYOGAOLIVE',
+  start: 'RAWYOGAOLIVIA — Yoga without bullshit.',
+  pass: 'Classes & schedule — RAWYOGAOLIVIA',
+  privat: 'Private yoga — RAWYOGAOLIVIA',
 }
 function readRoute() {
   const hash = window.location.hash.slice(1)
@@ -52,7 +52,7 @@ export default function App() {
         <div hidden={route !== 'pass'}><Classes /></div>
         <div hidden={route !== 'privat'}><PrivateClasses /></div>
       </main>
-      <footer><a href="#start">RAWYOGAOLIVE</a></footer>
+      <footer><a href="#start">RAWYOGAOLIVIA</a></footer>
     </>
   )
 }
