@@ -276,8 +276,8 @@ header nav a[aria-current="page"] {
   pointer-events: none;
   left: 50%;
   top: 47%;
-  width: min(84vw, 1180px);
-  height: 94%;
+  width: min(81.5vw, 1145px);
+  height: 91.2%;
   transform: translate(-50%, -50%);
   color: #f6f2e9;
   fill: currentColor;
@@ -813,8 +813,8 @@ footer > a {
     font-size: clamp(20px, 5.5vw, 28px);
   }
   .minimal-start .background-mark {
-    width: 118%;
-    height: 84%;
+    width: 114.5%;
+    height: 81.5%;
   }
   .home-philosophy {
     padding: 42px 6% 48px;
